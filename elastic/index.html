@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Elastic Text</title>
+    <meta
+      name="description"
+      content="Drag a paragraph to make it shorter or longer. Rewrites run locally with LFM2.5-350M."
+    />
+    <link rel="icon" href="elastic.svg" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="brand"><img src="elastic.svg" alt="" />Elastic Text</div>
+      <div class="links">
+        <button id="about">How it works</button>
+        <a href="https://github.com/Flame7-7/scrollsense/tree/main/elastic"
+          >GitHub ↗</a
+        >
+      </div>
+    </header>
+    <main>
+      <section class="toolbar">
+        <div class="tools">
+          <label
+            ><select id="sample" aria-label="Choose a paragraph">
+              <option value="0">Bookshop</option>
+              <option value="1">Red fox</option>
+              <option value="2">Garden</option>
+            </select>
+            <svg viewBox="0 0 16 16"><path d="m4 6 4 4 4-4" /></svg
+          ></label>
+          <button id="own">
+            <svg viewBox="0 0 20 20">
+              <path d="m3 13 10-10 4 4-10 10-5 1Z M10 6l4 4" /></svg
+            >Your text
+          </button>
+        </div>
+        <div class="tools">
+          <button
+            id="undo"
+            aria-label="Return to original"
+            title="Return to original"
+          >
+            <svg viewBox="0 0 20 20">
+              <path d="M4 3v5h5M4 8a7 7 0 1 1 1 8" />
+            </svg>
+          </button>
+          <button id="copy">
+            <svg viewBox="0 0 20 20">
+              <rect x="7" y="7" width="10" height="11" rx="2" />
+              <path d="M12 4V2H3v11h1" /></svg
+            ><span>Copy</span>
+          </button>
+        </div>
+      </section>
+      <section id="stage">
+        <div id="band">
+          <button
+            class="handle"
+            id="l"
+            aria-label="Drag the left edge, or press left to shorten and right to expand"
+          >
+            <svg viewBox="0 0 28 24">
+              <path d="M3 12h22M9 6l-6 6 6 6M19 6l6 6-6 6" />
+            </svg>
+          </button>
+          <div id="words"></div>
+          <button
+            class="handle"
+            id="r"
+            aria-label="Drag the right edge, or press left to shorten and right to expand"
+          >
+            <svg viewBox="0 0 28 24">
+              <path d="M3 12h22M9 6l-6 6 6 6M19 6l6 6-6 6" />
+            </svg>
+          </button>
+        </div>
+      </section>
+      <div class="readout">
+        <span id="length">Original</span><span id="delta"></span>
+      </div>
+      <div class="meter">
+        <div id="ticks"></div>
+        <div id="needle"></div>
+        <input
+          id="level"
+          aria-label="Rewrite length"
+          type="range"
+          min="-2"
+          max="2"
+          value="0"
+          step="1"
+        />
+      </div>
+      <div class="labels">
+        <button data-to="-2">Shorter</button
+        ><button data-to="0">Original</button
+        ><button data-to="2">Longer</button>
+      </div>
+      <div id="tip">Drag either edge of the paragraph</div>
+      <div class="model">
+        <button id="info"><i></i>LFM2.5-350M</button
+        ><span id="status" role="status">Saved model outputs</span
+        ><button hidden id="retry">Retry</button>
+      </div>
+    </main>
+    <dialog id="editor">
+      <button class="close" aria-label="Close">×</button>
+      <h2>Your text</h2>
+      <p>Paste a paragraph, then drag the edges to rewrite it.</p>
+      <textarea
+        maxlength="1200"
+        placeholder="Paste or type a paragraph…"
+        aria-label="Your paragraph"
+      ></textarea>
+      <p id="usage"></p>
+      <p id="warning"></p>
+      <button class="primary" id="use">Use this paragraph</button>
+    </dialog>
+    <dialog id="notes">
+      <button class="close" aria-label="Close">×</button>
+      <h2>Stretch a thought.</h2>
+      <p>
+        Drag the sides of the paragraph or move the ruler. Left and right arrow
+        keys also work. Reset brings back the exact original.
+      </p>
+      <p>
+        The examples use saved rewrites from Liquid AI’s
+        <a href="https://huggingface.co/onnx-community/LFM2.5-350M-ONNX"
+          >LFM2.5-350M</a
+        >. Each has two shorter and two longer versions.
+      </p>
+      <p>
+        Use <b>Your text</b> for live generation. The first run downloads the
+        model and runtime from Hugging Face and jsDelivr. Your paragraph stays
+        in this browser. Rewrites may change facts or miss the target length, so
+        review before sharing.
+      </p>
+    </dialog>
+    <script type="module" src="app.mjs"></script>
+  </body>
+</html>

@@ -1,6 +1,6 @@
 # Scrollsense
 
-[Try the scrollbar](https://flame7-7.github.io/scrollsense/)
+[Try the scrollbar](https://flame7-7.github.io/scrollsense/) · [Watch the 13-second demo](https://flame7-7.github.io/scrollsense/scrollsense.mp4) · [Launch post](launch.md)
 
 Four friends planned a Japan trip in a chat with 10,000 messages. Find the hotel they actually booked.
 

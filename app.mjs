@@ -168,7 +168,7 @@ function local(q, v) {
 function failed() {
   worker?.terminate();
   worker = null;
-  label("Word search · Model unavailable");
+  if (key() && !cache.has(key())) label("Word search · Model unavailable");
 }
 function search(immediate = false) {
   clearTimeout(timer);
@@ -216,7 +216,7 @@ function search(immediate = false) {
       }
       local(q);
       if (!matrix) return;
-      label("Loading MiniLM…");
+      label("Word search · Loading MiniLM…");
       if (!worker) {
         worker = new Worker("./worker.mjs", { type: "module" });
         worker.onerror = failed;
@@ -326,7 +326,7 @@ fetch("./vectors.bin")
   .then((r) => r.arrayBuffer())
   .then((buf) => {
     matrix = new Int8Array(buf);
-    if (cache.has(key())) local(key(), cache.get(key()));
+    if (!live && key()) search();
   })
   .catch(() => label("Word search"));
 if (location.hostname === "127.0.0.1" || location.hostname === "localhost") {

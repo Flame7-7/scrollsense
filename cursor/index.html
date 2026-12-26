@@ -1,0 +1,211 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Drift — A cursor that changes tools</title>
+    <link rel="stylesheet" href="drift.css" />
+  </head>
+  <body>
+    <header>
+      <b
+        ><svg width="28" viewBox="0 0 32 32">
+          <path d="M4 2L29 19 17 20 12 31Z" fill="#5b48ee" />
+          <path d="M3 3L17 20 12 31Z" fill="#3522bb" /></svg
+        >Drift</b
+      >
+      <nav>
+        <button id="reset">Reset</button><button id="help">How to play</button>
+      </nav>
+    </header>
+    <main>
+      <div class="instruction" id="lead">
+        Move over the dotted words. Hold and drag to connect them.
+      </div>
+      <article>
+        <div class="intro">
+          <small>FIELD NOTES &nbsp; / &nbsp; 04</small>
+          <h1>Kyoto, on film.</h1>
+          <p>
+            Meet at Kyoto Station on
+            <button class="item" data-tool="date">April 10, 2027</button
+            >.<br />Our guide sent the meeting point.
+          </p>
+          <button class="item jp" data-tool="translate" lang="ja">
+            中央口で会いましょう。
+          </button>
+          <svg
+            class="postcard"
+            viewBox="0 0 210 170"
+            role="img"
+            aria-label="An illustrated postage stamp of a red pagoda in the mountains"
+          >
+            <defs>
+              <clipPath id="frame">
+                <rect x="20" y="14" width="139" height="138" />
+              </clipPath>
+            </defs>
+            <g transform="rotate(8 88 85)">
+              <rect
+                x="12"
+                y="6"
+                width="155"
+                height="154"
+                fill="#fffdf5"
+                stroke="#e8e3da"
+                stroke-dasharray="5 4"
+                stroke-width="4"
+              />
+              <g clip-path="url(#frame)">
+                <rect x="20" y="14" width="139" height="138" fill="#f7cba5" />
+                <circle cx="64" cy="57" r="26" fill="#f45532" />
+                <path
+                  d="M14 101L44 76 68 85 108 64 170 90V154H14"
+                  fill="#ac91a3"
+                />
+                <path
+                  d="M14 97L51 85 95 108 139 80 165 93V154H15"
+                  fill="#606390"
+                />
+                <path d="M10 117Q69 86 175 130V160H10" fill="#323969" />
+                <path stroke="#302842" stroke-width="2" d="M111 29V100" />
+                <path
+                  stroke="#302842"
+                  stroke-width="7"
+                  stroke-dasharray="2 2"
+                  d="M111 35V46"
+                />
+                <g fill="#c8381f">
+                  <path d="M100 58H122L132 135H90Z" />
+                  <path stroke="#ff9d5b" stroke-width="4" d="M111 60V135" />
+                </g>
+                <g fill="#302842">
+                  <path
+                    d="M111 42Q126 57 138 55Q122 65 86 56Q99 55 111 42M111 59Q124 71 141 70Q118 81 80 70Q96 70 111 59M111 74Q127 87 145 86Q113 99 76 86Q93 87 111 74M111 90Q127 105 148 104Q114 115 72 104Q95 103 111 90"
+                  />
+                  <path d="M12 134Q88 125 167 111V164H10" />
+                </g>
+                <g fill="#ff977e">
+                  <circle cx="22" cy="112" r="13" />
+                  <circle cx="41" cy="120" r="13" />
+                  <circle cx="56" cy="127" r="11" />
+                  <circle cx="24" cy="137" r="23" />
+                  <circle cx="150" cy="117" r="14" />
+                  <circle cx="157" cy="92" r="12" />
+                </g>
+                <text
+                  x="75"
+                  y="144"
+                  font-size="11"
+                  font-family="Georgia"
+                  fill="#fff4db"
+                  letter-spacing="3"
+                >
+                  KYOTO
+                </text>
+              </g>
+            </g>
+            <g
+              stroke="#3a3866"
+              stroke-width="1.5"
+              fill="none"
+              opacity=".63"
+              transform="rotate(-13 161 84)"
+            >
+              <circle cx="151" cy="101" r="27" />
+              <circle cx="151" cy="101" r="23" />
+              <path
+                d="M142 98Q158 91 174 98T210 96M142 104Q158 97 174 104T210 102M142 110Q158 103 174 110T210 108"
+              />
+            </g>
+          </svg>
+        </div>
+        <div class="line"></div>
+        <h2>What we’ll spend</h2>
+        <p class="expenses">
+          Train tickets <button class="item" data-tool="money">$84</button>, a
+          room <button class="item" data-tool="money">$136</button> and film
+          <button class="item" data-tool="money">$28</button>.
+        </p>
+        <div class="line"></div>
+        <h2>Which camera should we rent?</h2>
+        <div class="gear">
+          <button
+            class="item camera"
+            data-tool="camera"
+            data-name="Olympus XA"
+            data-weight="225"
+            data-lens="35mm ƒ/2.8"
+            data-rate="18"
+          >
+            <span>Olympus XA</span></button
+          ><button
+            class="item camera"
+            data-tool="camera"
+            data-name="Canon AE-1"
+            data-weight="590"
+            data-lens="50mm ƒ/1.8"
+            data-rate="26"
+          >
+            <span>Canon AE-1</span>
+          </button>
+        </div>
+      </article>
+      <div class="bottom">
+        <button id="edit">Try your own prices ↗</button
+        ><a href="https://github.com/Flame7-7/scrollsense/tree/main/cursor"
+          >Source ↗</a
+        >
+      </div>
+    </main>
+    <svg id="trail" aria-hidden="true"><path /></svg>
+    <div id="cursor" aria-hidden="true">
+      <svg viewBox="0 0 34 39">
+        <path
+          d="M3 3Q3 1 5 2L30 23Q32 26 28 26L17 26L9 35Q7 37 6 34Z"
+          stroke="white"
+          fill="#5441ee"
+          stroke-width="2.1"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </div>
+    <aside hidden>
+      <div id="content" role="status"></div>
+      <div id="actions">
+        <button id="apply">Copy</button><button id="close">Done</button>
+      </div>
+    </aside>
+    <dialog id="instructions">
+      <button class="x" aria-label="Close">×</button>
+      <h2>One cursor, four tools</h2>
+      <p>Try the dotted words with your mouse, finger or keyboard.</p>
+      <ul>
+        <li>
+          Drag through the prices to add them. Swipe back over one to remove it.
+        </li>
+        <li>Connect the two cameras to compare them.</li>
+        <li>Drag a date sideways to change it, then save a calendar file.</li>
+        <li>Tap the Japanese message to see its English translation.</li>
+      </ul>
+      <p>
+        This interactive prototype uses page data and local rules. The Japanese
+        example has a prepared translation. You can paste your own list of
+        dollar amounts.
+      </p>
+    </dialog>
+    <dialog id="editor">
+      <button class="x" aria-label="Close">×</button>
+      <h2>Try your own prices</h2>
+      <p>
+        Paste a short list with dollar amounts. Drag across the prices you want
+        to add.
+      </p>
+      <textarea maxlength="180" aria-label="Expenses">
+Coffee $4.50, breakfast $12 and a taxi $23.</textarea>
+      <p id="error"></p>
+      <button id="save">Use these prices</button>
+    </dialog>
+    <script src="drift.js"></script>
+  </body>
+</html>
